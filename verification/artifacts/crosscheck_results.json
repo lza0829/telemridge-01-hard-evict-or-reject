@@ -1,0 +1,2441 @@
+{
+  "started_utc": "2026-12-04T14:49:04Z",
+  "finished_utc": "2026-12-04T14:49:43Z",
+  "python": "3.11.2",
+  "server_py": "/workspace/.venv/bin/python",
+  "total_checks": 154,
+  "passed": 154,
+  "failed": 0,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "scenario": "arm_挤旧",
+      "id": "boot",
+      "name": "临时服务启动且 /api/健康 正常",
+      "ok": true,
+      "detail": "http://127.0.0.1:59331/api",
+      "at": "2026-12-04T14:49:09Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "policy-set",
+      "name": "策略页写入 hard=7 backpressure=挤旧",
+      "ok": true,
+      "detail": "http=200 resp={\"buffer_cap\": 40, \"soft_water\": 3, \"hard_water\": 7, \"backpressure\": \"挤旧\", \"downsample_n\": 3, \"replay_window_sec\": 120, \"frozen\": \"否\", \"evictions\": [], \"backpressure_conclusion\": \"硬水位=7；背压结论=挤旧｜挤旧腾位：硬水位之上挤掉本端最旧行，新笔必须进入在缓，成员集合必变并留挤痕\"}",
+      "at": "2026-12-04T14:49:09Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "sideread-ready",
+      "name": "入缓条/水位读/背压骨/事件 四类旁读均可读",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:09Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-add-1",
+      "name": "脊端乙普通入缓 脊端乙口袋样-01",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 1, \"depth\": 6, \"pocket_depth\": 1, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"挤旧\"}",
+      "at": "2026-12-04T14:49:09Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-add-2",
+      "name": "脊端乙普通入缓 脊端乙口袋样-02",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 2, \"depth\": 7, \"pocket_depth\": 2, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"挤旧\"}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-add-3",
+      "name": "脊端乙普通入缓 脊端乙口袋样-03",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 3, \"depth\": 8, \"pocket_depth\": 3, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"挤旧\"}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=f796138683c71574 server=f796138683c71574 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-baseline",
+      "name": "脊端乙基线成员=[1,2,3]、深度=3",
+      "ok": true,
+      "detail": "pocket={\"device_id\": 2, \"name\": \"脊端乙\", \"online\": \"是\", \"depth\": 3, \"hard_water\": 7, \"over_hard\": false, \"seq_set\": [1, 2, 3], \"keys\": [\"2:1\", \"2:2\", \"2:3\"], \"fingerprint\": \"bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09\", \"members",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "payload-len-diff",
+      "name": "硬水甲载荷长度 与 未硬1甲旁证串长度不同",
+      "ok": true,
+      "detail": "len(硬水甲)=15; len(未硬1甲)=12",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "below-ok",
+      "name": "未硬1甲在深度低于硬水位时普通入缓成功",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 6, \"depth\": 9, \"pocket_depth\": 6, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"挤旧\"}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "below-no-evict",
+      "name": "未硬1甲不触发挤旧、无挤痕",
+      "ok": true,
+      "detail": "[[\"入缓\", \"seq=6|在缓\"]]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "below-delta",
+      "name": "未硬1甲成员增量恰为 (甲,6)，无旧行消失",
+      "ok": true,
+      "detail": "added=[(1, 6)] removed=[]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "filler-ok",
+      "name": "堆位填充笔普通入缓（深度6→7）",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 7, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"挤旧\"}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "at-hard",
+      "name": "先堆到硬水位：脊端甲口袋深度=7 且 over_hard",
+      "ok": true,
+      "detail": "A pocket={\"device_id\": 1, \"name\": \"脊端甲\", \"online\": \"是\", \"depth\": 7, \"hard_water\": 7, \"over_hard\": true, \"seq_set\": [1, 2, 3, 4, 5, 6, 7], \"keys\": [\"1:1\", \"1:2\", \"1:3\", \"1:4\", \"1:5\", \"1:6\", \"1:7\"], \"fingerprint\": \"e58a9d746d360f67de6739da01164dcc4d73213cd0e3cf484546dbe4377539be\", \"members\": [{\"id\": 1, \"device",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "pre-hard-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "pre-hard-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-sideread",
+      "name": "硬水甲 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-http",
+      "name": "硬水甲 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=0.14s",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=9dbb400d020aba93 server=9dbb400d020aba93 keys=[(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[2, 3, 4, 5, 6, 7, 8]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-window-mode",
+      "name": "硬水甲 刷新窗内策略页=背压骨=挤旧",
+      "ok": true,
+      "detail": "策略页=挤旧 背压骨=挤旧 期望=挤旧",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-no-mix",
+      "name": "硬水甲 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=True reject=False mixed=False added=[(1, 8)] removed=[(1, 1)] ev_seqs=[1] rej_ev=0",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-B-isolation",
+      "name": "硬水甲 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-receipt",
+      "name": "硬水甲 挤旧臂回执必须成功且带被挤行",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"挤旧腾位：旧行已离缓，新笔已进入在缓\", \"status\": \"在缓\", \"seq\": 8, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"evict_old\", \"policy_mode\": \"挤旧\", \"evicted\": {\"row_id\": 1, \"device_id\": 1, \"seq\": 1, \"payload\": \"温21.0\", \"payload_len\": 5, \"status\": \"在缓\", \"at\": \"2026-12-04T14:49:08Z\", \"algo\": \"oldest_fifo_by_id_same_pocket\"}, \"eviction_trace\": {\"evict_seq\": 1, \"evict_row_id\": 1, \"device_id\": 1, \"new_seq\": 8, \"depth_before\": 7, \"depth_after\": 7}}",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-swap",
+      "name": "硬水甲 成员集合必须变：旧行1消失、新行在",
+      "ok": true,
+      "detail": "removed=[(1, 1)] added=[(1, 8)] new_row_seq=8 receipt_seq=8",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-trace",
+      "name": "硬水甲 挤痕可核：事件与背压骨旁读均点名被挤序 1",
+      "ok": true,
+      "detail": "event_ev_seqs=[1] bone_ev_seqs=[1] receipt_evict=1",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-depth-pinned",
+      "name": "硬水甲 甲深度可仍贴硬水位(=7)但成员指纹必须变",
+      "ok": true,
+      "detail": "A depth=7 fp_changed=True",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲-no-reject",
+      "name": "硬水甲 挤旧拍不得出现拒收/丢弃事件",
+      "ok": true,
+      "detail": "reject_events=[]",
+      "at": "2026-12-04T14:49:10Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-sideread",
+      "name": "硬水甲乙 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-http",
+      "name": "硬水甲乙 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=0.14s",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=c6752856057c1658 server=c6752856057c1658 keys=[(1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[3, 4, 5, 6, 7, 8, 9]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-window-mode",
+      "name": "硬水甲乙 刷新窗内策略页=背压骨=挤旧",
+      "ok": true,
+      "detail": "策略页=挤旧 背压骨=挤旧 期望=挤旧",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-no-mix",
+      "name": "硬水甲乙 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=True reject=False mixed=False added=[(1, 9)] removed=[(1, 2)] ev_seqs=[2] rej_ev=0",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-B-isolation",
+      "name": "硬水甲乙 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-receipt",
+      "name": "硬水甲乙 挤旧臂回执必须成功且带被挤行",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"挤旧腾位：旧行已离缓，新笔已进入在缓\", \"status\": \"在缓\", \"seq\": 9, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"evict_old\", \"policy_mode\": \"挤旧\", \"evicted\": {\"row_id\": 2, \"device_id\": 1, \"seq\": 2, \"payload\": \"温21.2\", \"payload_len\": 5, \"status\": \"在缓\", \"at\": \"2026-12-04T14:49:08Z\", \"algo\": \"oldest_fifo_by_id_same_pocket\"}, \"eviction_trace\": {\"evict_seq\": 2, \"evict_row_id\": 2, \"device_id\": 1, \"new_seq\": 9, \"depth_before\": 7, \"depth_after\": 7}}",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-swap",
+      "name": "硬水甲乙 成员集合必须变：旧行2消失、新行在",
+      "ok": true,
+      "detail": "removed=[(1, 2)] added=[(1, 9)] new_row_seq=9 receipt_seq=9",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-trace",
+      "name": "硬水甲乙 挤痕可核：事件与背压骨旁读均点名被挤序 2",
+      "ok": true,
+      "detail": "event_ev_seqs=[2] bone_ev_seqs=[2] receipt_evict=2",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-depth-pinned",
+      "name": "硬水甲乙 甲深度可仍贴硬水位(=7)但成员指纹必须变",
+      "ok": true,
+      "detail": "A depth=7 fp_changed=True",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "beat-硬水甲乙-no-reject",
+      "name": "硬水甲乙 挤旧拍不得出现拒收/丢弃事件",
+      "ok": true,
+      "detail": "reject_events=[]",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "B-whole-run",
+      "name": "整段剧本后脊端乙口袋=[1,2,3]且指纹与基线一致",
+      "ok": true,
+      "detail": "B_final=[1, 2, 3] fp_same=True",
+      "at": "2026-12-04T14:49:11Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-health",
+      "name": "冷启动后服务健康",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-policy",
+      "name": "冷启动后硬水位=7、听法不变",
+      "ok": true,
+      "detail": "hard=7 mode=挤旧",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=c6752856057c1658 server=c6752856057c1658 keys=[(1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[3, 4, 5, 6, 7, 8, 9]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-B",
+      "name": "冷启动后脊端乙口袋仍=[1,2,3]、指纹不变",
+      "ok": true,
+      "detail": "B=[1, 2, 3]",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-members-evict",
+      "name": "冷启动后甲成员=[3..9]，硬水甲/甲乙在、被挤序1/2不在",
+      "ok": true,
+      "detail": "A seqs=[3, 4, 5, 6, 7, 8, 9]",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_挤旧",
+      "id": "cold-traces-evict",
+      "name": "冷启动后挤痕仍可核：被挤序集合={1,2}",
+      "ok": true,
+      "detail": "log=[1, 2] events=[1, 2]",
+      "at": "2026-12-04T14:49:14Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "boot",
+      "name": "临时服务启动且 /api/健康 正常",
+      "ok": true,
+      "detail": "http://127.0.0.1:46515/api",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "policy-set",
+      "name": "策略页写入 hard=7 backpressure=拒收",
+      "ok": true,
+      "detail": "http=200 resp={\"buffer_cap\": 40, \"soft_water\": 3, \"hard_water\": 7, \"backpressure\": \"拒收\", \"downsample_n\": 3, \"replay_window_sec\": 120, \"frozen\": \"否\", \"evictions\": [], \"backpressure_conclusion\": \"硬水位=7；背压结论=拒收｜门口拒收：硬水位之上新笔失败，缓冲成员集合不变、不挤旧\"}",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "sideread-ready",
+      "name": "入缓条/水位读/背压骨/事件 四类旁读均可读",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-add-1",
+      "name": "脊端乙普通入缓 脊端乙口袋样-01",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 1, \"depth\": 6, \"pocket_depth\": 1, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-add-2",
+      "name": "脊端乙普通入缓 脊端乙口袋样-02",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 2, \"depth\": 7, \"pocket_depth\": 2, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-add-3",
+      "name": "脊端乙普通入缓 脊端乙口袋样-03",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 3, \"depth\": 8, \"pocket_depth\": 3, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=f796138683c71574 server=f796138683c71574 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-baseline",
+      "name": "脊端乙基线成员=[1,2,3]、深度=3",
+      "ok": true,
+      "detail": "pocket={\"device_id\": 2, \"name\": \"脊端乙\", \"online\": \"是\", \"depth\": 3, \"hard_water\": 7, \"over_hard\": false, \"seq_set\": [1, 2, 3], \"keys\": [\"2:1\", \"2:2\", \"2:3\"], \"fingerprint\": \"bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09\", \"members",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "payload-len-diff",
+      "name": "硬水甲载荷长度 与 未硬1甲旁证串长度不同",
+      "ok": true,
+      "detail": "len(硬水甲)=15; len(未硬1甲)=12",
+      "at": "2026-12-04T14:49:20Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "below-ok",
+      "name": "未硬1甲在深度低于硬水位时普通入缓成功",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 6, \"depth\": 9, \"pocket_depth\": 6, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "below-no-evict",
+      "name": "未硬1甲不触发挤旧、无挤痕",
+      "ok": true,
+      "detail": "[[\"入缓\", \"seq=6|在缓\"]]",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "below-delta",
+      "name": "未硬1甲成员增量恰为 (甲,6)，无旧行消失",
+      "ok": true,
+      "detail": "added=[(1, 6)] removed=[]",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "filler-ok",
+      "name": "堆位填充笔普通入缓（深度6→7）",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 7, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"normal\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "at-hard",
+      "name": "先堆到硬水位：脊端甲口袋深度=7 且 over_hard",
+      "ok": true,
+      "detail": "A pocket={\"device_id\": 1, \"name\": \"脊端甲\", \"online\": \"是\", \"depth\": 7, \"hard_water\": 7, \"over_hard\": true, \"seq_set\": [1, 2, 3, 4, 5, 6, 7], \"keys\": [\"1:1\", \"1:2\", \"1:3\", \"1:4\", \"1:5\", \"1:6\", \"1:7\"], \"fingerprint\": \"e58a9d746d360f67de6739da01164dcc4d73213cd0e3cf484546dbe4377539be\", \"members\": [{\"id\": 1, \"device",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "pre-hard-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "pre-hard-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:21Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-sideread",
+      "name": "硬水甲 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-http",
+      "name": "硬水甲 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=1.77s",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-window-mode",
+      "name": "硬水甲 刷新窗内策略页=背压骨=拒收",
+      "ok": true,
+      "detail": "策略页=拒收 背压骨=拒收 期望=拒收",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-no-mix",
+      "name": "硬水甲 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-B-isolation",
+      "name": "硬水甲 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-receipt",
+      "name": "硬水甲 拒收臂回执必须失败且为 door_reject",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"硬水位拒收\", \"status\": \"拒收\", \"seq\": 8, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"door_reject\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-unchanged",
+      "name": "硬水甲 缓冲成员集合/指纹/深度必须原封不动",
+      "ok": true,
+      "detail": "pre_fp=24b5d5686b08 post_fp=24b5d5686b08 pre_depth=10 post_depth=10",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-no-evict",
+      "name": "硬水甲 拒收臂不得出现任何挤旧痕/被挤行",
+      "ok": true,
+      "detail": "evict_events=0 evict_rows=0",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲-reject-trace",
+      "name": "硬水甲 必须有门口拒收旁读事件",
+      "ok": true,
+      "detail": "[[\"背压拒收\", \"seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=15\"]]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-sideread",
+      "name": "硬水甲乙 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-http",
+      "name": "硬水甲乙 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=0.14s",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-window-mode",
+      "name": "硬水甲乙 刷新窗内策略页=背压骨=拒收",
+      "ok": true,
+      "detail": "策略页=拒收 背压骨=拒收 期望=拒收",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-no-mix",
+      "name": "硬水甲乙 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-B-isolation",
+      "name": "硬水甲乙 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-receipt",
+      "name": "硬水甲乙 拒收臂回执必须失败且为 door_reject",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"硬水位拒收\", \"status\": \"拒收\", \"seq\": 8, \"depth\": 10, \"pocket_depth\": 7, \"hard_water\": 7, \"arm\": \"door_reject\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-unchanged",
+      "name": "硬水甲乙 缓冲成员集合/指纹/深度必须原封不动",
+      "ok": true,
+      "detail": "pre_fp=24b5d5686b08 post_fp=24b5d5686b08 pre_depth=10 post_depth=10",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-no-evict",
+      "name": "硬水甲乙 拒收臂不得出现任何挤旧痕/被挤行",
+      "ok": true,
+      "detail": "evict_events=0 evict_rows=0",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "beat-硬水甲乙-reject-trace",
+      "name": "硬水甲乙 必须有门口拒收旁读事件",
+      "ok": true,
+      "detail": "[[\"背压拒收\", \"seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=17\"]]",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "B-whole-run",
+      "name": "整段剧本后脊端乙口袋=[1,2,3]且指纹与基线一致",
+      "ok": true,
+      "detail": "B_final=[1, 2, 3] fp_same=True",
+      "at": "2026-12-04T14:49:23Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-health",
+      "name": "冷启动后服务健康",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-policy",
+      "name": "冷启动后硬水位=7、听法不变",
+      "ok": true,
+      "detail": "hard=7 mode=拒收",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-B",
+      "name": "冷启动后脊端乙口袋仍=[1,2,3]、指纹不变",
+      "ok": true,
+      "detail": "B=[1, 2, 3]",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-members-reject",
+      "name": "冷启动后甲成员仍=[1..7]，两笔硬水载荷均从未入缓",
+      "ok": true,
+      "detail": "A seqs=[1, 2, 3, 4, 5, 6, 7] fp_same=True",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "arm_拒收",
+      "id": "cold-traces-reject",
+      "name": "冷启动后两笔拒收旁读事件仍在、且无任何挤痕",
+      "ok": true,
+      "detail": "reject_kinds=['背压拒收', '背压拒收'] evictions=0",
+      "at": "2026-12-04T14:49:27Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "boot",
+      "name": "半水1场景服务启动",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:32Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-start",
+      "name": "半水1 半缓在途记录已开（未确认收口）",
+      "ok": true,
+      "detail": "resp={\"ok\": true, \"half_id\": 1}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-not-buffer",
+      "name": "半缓在途行不进 buffer 成员/深度",
+      "ok": true,
+      "detail": "half_status=进行中 depth=5",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-policy-硬水位为负",
+      "name": "非法改策略被挡：硬水位为负",
+      "ok": true,
+      "detail": "http=400 resp={\"detail\": \"硬水位必须是≥1的整数\"}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-policy-缓冲上限为0",
+      "name": "非法改策略被挡：缓冲上限为0",
+      "ok": true,
+      "detail": "http=400 resp={\"detail\": \"缓冲上限必须是≥1的整数\"}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-policy-背压模式乱听",
+      "name": "非法改策略被挡：背压模式乱听",
+      "ok": true,
+      "detail": "http=400 resp={\"detail\": \"背压模式无效（可选：挤旧/拒收/丢弃/降采样）\"}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-policy-冻结取值非法",
+      "name": "非法改策略被挡：冻结取值非法",
+      "ok": true,
+      "detail": "http=400 resp={\"detail\": \"冻结取值只能是 是/否\"}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-policy-硬水位类型错",
+      "name": "非法改策略被挡：硬水位类型错",
+      "ok": true,
+      "detail": "http=422 resp={\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"body\", \"hard_water\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"不是数",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "bad-all-rejected",
+      "name": "五笔非法策略更新全部未被接受",
+      "ok": true,
+      "detail": "硬水位为负:http=400; 缓冲上限为0:http=400; 背压模式乱听:http=400; 冻结取值非法:http=400; 硬水位类型错:http=422",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "rollback-policy",
+      "name": "半截失败后策略与改前完全同回（hard=30/mode=丢弃）",
+      "ok": true,
+      "detail": "before={\"hard_water\": 30, \"backpressure\": \"丢弃\"} after={\"hard_water\": 30, \"backpressure\": \"丢弃\"}",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "rollback-depth-fp",
+      "name": "半截失败后深度与成员指纹同回",
+      "ok": true,
+      "detail": "depth 5->5 fp_same=True",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-still-pending",
+      "name": "半水1 停在改硬水位未确认：半缓记录仍为进行中",
+      "ok": true,
+      "detail": "status=进行中",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "switch-reject",
+      "name": "半缓场景切到拒收臂 hard=5",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:33Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-commit-fork",
+      "name": "半缓收口撞硬水同样听拒收：admit.ok=false",
+      "ok": true,
+      "detail": "{\"ok\": true, \"admit\": {\"ok\": false, \"reason\": \"硬水位拒收\", \"status\": \"拒收\", \"seq\": 6, \"depth\": 5, \"pocket_depth\": 5, \"hard_water\": 5, \"arm\": \"door_reject\", \"policy_mode\": \"拒收\"}}",
+      "at": "2026-12-04T14:49:34Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-commit-no-mutation",
+      "name": "半缓收口失败不改缓冲成员/指纹",
+      "ok": true,
+      "detail": "fp_same=True",
+      "at": "2026-12-04T14:49:34Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-status-fail",
+      "name": "收口的半缓行标记为收口失败",
+      "ok": true,
+      "detail": "status=收口失败",
+      "at": "2026-12-04T14:49:34Z"
+    },
+    {
+      "scenario": "half_半水1",
+      "id": "half-rollback",
+      "name": "半水1 回退成功、状态=已回退",
+      "ok": true,
+      "detail": "http=200 status=已回退",
+      "at": "2026-12-04T14:49:34Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "boot",
+      "name": "守卫场景服务启动",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:38Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-sideread",
+      "name": "守卫丢弃 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-http",
+      "name": "守卫丢弃 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=0.56s",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=2d17e5fc8c40f64b server=2d17e5fc8c40f64b keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5)]",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[]",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-window-mode",
+      "name": "守卫丢弃 刷新窗内策略页=背压骨=丢弃",
+      "ok": true,
+      "detail": "策略页=丢弃 背压骨=丢弃 期望=丢弃",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-no-mix",
+      "name": "守卫丢弃 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-B-isolation",
+      "name": "守卫丢弃 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[] post_seqs=[]",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-receipt",
+      "name": "守卫丢弃 拒收臂回执必须失败且为 door_reject",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"硬水位丢弃\", \"status\": \"丢弃\", \"seq\": 6, \"depth\": 5, \"pocket_depth\": 5, \"hard_water\": 5, \"arm\": \"door_reject\", \"policy_mode\": \"丢弃\"}",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-unchanged",
+      "name": "守卫丢弃 缓冲成员集合/指纹/深度必须原封不动",
+      "ok": true,
+      "detail": "pre_fp=2d17e5fc8c40 post_fp=2d17e5fc8c40 pre_depth=5 post_depth=5",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-no-evict",
+      "name": "守卫丢弃 拒收臂不得出现任何挤旧痕/被挤行",
+      "ok": true,
+      "detail": "evict_events=0 evict_rows=0",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫丢弃-reject-trace",
+      "name": "守卫丢弃 必须有门口拒收旁读事件",
+      "ok": true,
+      "detail": "[[\"背压丢弃\", \"seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10\"]]",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "guard-drop-no-evict",
+      "name": "丢弃模式不产生挤旧痕",
+      "ok": true,
+      "detail": "evictions=0",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "guard-switch-reject",
+      "name": "守卫场景切到拒收模式",
+      "ok": true,
+      "detail": "http=200",
+      "at": "2026-12-04T14:49:39Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-sideread",
+      "name": "守卫拒收 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件）",
+      "ok": true,
+      "detail": "{\"policy\": 200, \"bone\": 200, \"wm\": 200, \"strip\": 200, \"events\": 200}",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-http",
+      "name": "守卫拒收 入缓条 HTTP 可达",
+      "ok": true,
+      "detail": "http=200 elapsed=0.21s",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-fp",
+      "name": "成员指纹=序集合摘要（入缓条独立重算一致）",
+      "ok": true,
+      "detail": "local=2d17e5fc8c40f64b server=2d17e5fc8c40f64b keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5)]",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-fp-pocket",
+      "name": "各脊端口袋指纹与序集合一致",
+      "ok": true,
+      "detail": "脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[]",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-window-mode",
+      "name": "守卫拒收 刷新窗内策略页=背压骨=拒收",
+      "ok": true,
+      "detail": "策略页=拒收 背压骨=拒收 期望=拒收",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-no-mix",
+      "name": "守卫拒收 不得既拒收又挤旧（混用即红）",
+      "ok": true,
+      "detail": "evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-B-isolation",
+      "name": "守卫拒收 脊端乙口袋深度/成员/指纹不被甲拖改",
+      "ok": true,
+      "detail": "B pre_seqs=[] post_seqs=[]",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-receipt",
+      "name": "守卫拒收 拒收臂回执必须失败且为 door_reject",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"硬水位拒收\", \"status\": \"拒收\", \"seq\": 6, \"depth\": 5, \"pocket_depth\": 5, \"hard_water\": 5, \"arm\": \"door_reject\", \"policy_mode\": \"拒收\"}",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-unchanged",
+      "name": "守卫拒收 缓冲成员集合/指纹/深度必须原封不动",
+      "ok": true,
+      "detail": "pre_fp=2d17e5fc8c40 post_fp=2d17e5fc8c40 pre_depth=5 post_depth=5",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-no-evict",
+      "name": "守卫拒收 拒收臂不得出现任何挤旧痕/被挤行",
+      "ok": true,
+      "detail": "evict_events=0 evict_rows=0",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "beat-守卫拒收-reject-trace",
+      "name": "守卫拒收 必须有门口拒收旁读事件",
+      "ok": true,
+      "detail": "[[\"背压拒收\", \"seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10\"]]",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-skip",
+      "name": "降采样稀样跳过：失败、状态稀样、有稀样跳过事件、缓冲不动",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"稀样跳过\", \"status\": \"稀样\", \"seq\": 6, \"pocket_depth\": 5, \"arm\": \"downsample_skip\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-skip-2",
+      "name": "第二笔稀样同样跳过且无挤痕",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"稀样跳过\", \"status\": \"稀样\", \"seq\": 6, \"pocket_depth\": 5, \"arm\": \"downsample_skip\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:40Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-铺垫",
+      "name": "低水位铺垫行普通入缓 seq=6",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 6, \"depth\": 6, \"pocket_depth\": 6, \"hard_water\": 8, \"arm\": \"normal\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:41Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-keep",
+      "name": "降采样保留样(seq%N==1)落到普通入缓，非挤旧",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 7, \"depth\": 7, \"pocket_depth\": 7, \"hard_water\": 6, \"arm\": \"normal\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:41Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-skip-3",
+      "name": "其后 seq=8 仍按稀样跳过",
+      "ok": true,
+      "detail": "{\"ok\": false, \"reason\": \"稀样跳过\", \"status\": \"稀样\", \"seq\": 8, \"pocket_depth\": 7, \"arm\": \"downsample_skip\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:41Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ds-no-evict-ever",
+      "name": "整个降采样支线零挤旧记录",
+      "ok": true,
+      "detail": "evictions=0",
+      "at": "2026-12-04T14:49:41Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "force-drop",
+      "name": "急抛整清：返回 dropped=活跃深度、活跃成员清空、留急抛事件",
+      "ok": true,
+      "detail": "active_before=7 resp={\"ok\": true, \"dropped\": 7} event=n=7",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "force-not-fork",
+      "name": "急抛整清不产生挤旧腾位记录（不得冒充分叉）",
+      "ok": true,
+      "detail": "eviction_log 为空且无挤旧事件",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "after-force-normal",
+      "name": "急抛后深度归零，新笔普通入缓恢复",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"在缓\", \"seq\": 8, \"depth\": 1, \"pocket_depth\": 1, \"hard_water\": 6, \"arm\": \"normal\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "B-offline",
+      "name": "脊端乙标记离线",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "B-pending",
+      "name": "乙离线入缓进待补（不计入在缓但属活跃成员）",
+      "ok": true,
+      "detail": "{\"ok\": true, \"reason\": \"已入缓\", \"status\": \"待补\", \"seq\": 1, \"depth\": 2, \"pocket_depth\": 1, \"hard_water\": 6, \"arm\": \"normal\", \"policy_mode\": \"降采样\"}",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "disconnect-record",
+      "name": "断线签记录乙 since 与 pending=1",
+      "ok": true,
+      "detail": "{\"device_id\": 2, \"since\": \"2026-12-04T14:49:42Z\", \"pending\": 1, \"device_name\": \"脊端乙\", \"online\": \"否\"}",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "replay-window",
+      "name": "补传窗能读到乙的待补行",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "replay-push",
+      "name": "补传推送 sent=1 并落回执",
+      "ok": true,
+      "detail": "{\"ok\": true, \"sent\": 1}",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "ack-landed",
+      "name": "回执核出现乙补传回执",
+      "ok": true,
+      "detail": "",
+      "at": "2026-12-04T14:49:42Z"
+    },
+    {
+      "scenario": "guards_干扰",
+      "id": "guards-no-evict",
+      "name": "全部干扰支线后挤旧记录仍为零（本题分叉未被冒充）",
+      "ok": true,
+      "detail": "evictions=0",
+      "at": "2026-12-04T14:49:42Z"
+    }
+  ],
+  "evidence": {
+    "arm_挤旧": {
+      "硬水甲": {
+        "payload": "硬水甲·HARD-A-0001",
+        "payload_len": 15,
+        "intended": "挤旧",
+        "http_status": 200,
+        "receipt": {
+          "ok": true,
+          "reason": "挤旧腾位：旧行已离缓，新笔已进入在缓",
+          "status": "在缓",
+          "seq": 8,
+          "depth": 10,
+          "pocket_depth": 7,
+          "hard_water": 7,
+          "arm": "evict_old",
+          "policy_mode": "挤旧",
+          "evicted": {
+            "row_id": 1,
+            "device_id": 1,
+            "seq": 1,
+            "payload": "温21.0",
+            "payload_len": 5,
+            "status": "在缓",
+            "at": "2026-12-04T14:49:08Z",
+            "algo": "oldest_fifo_by_id_same_pocket"
+          },
+          "eviction_trace": {
+            "evict_seq": 1,
+            "evict_row_id": 1,
+            "device_id": 1,
+            "new_seq": 8,
+            "depth_before": 7,
+            "depth_after": 7
+          }
+        },
+        "added": [
+          [
+            1,
+            8
+          ]
+        ],
+        "removed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "new_row": {
+          "id": 11,
+          "device_id": 1,
+          "seq": 8,
+          "payload": "硬水甲·HARD-A-0001",
+          "status": "在缓",
+          "at": "2026-12-04T14:49:10Z",
+          "device_name": "脊端甲"
+        },
+        "evict_event_seqs": [
+          1
+        ],
+        "evict_bone_seqs": [
+          1
+        ],
+        "reject_events": [],
+        "evict_events": [
+          {
+            "id": 8,
+            "kind": "挤旧腾位",
+            "detail": "evict_seq=1|evict_row_id=1|dev=1|victim_status=在缓|victim_payload_len=5|new_seq=8|depth_before=7|depth_after=7|hard=7|algo=oldest_fifo_by_id_same_pocket|gate=pocket"
+          }
+        ],
+        "pre_fingerprint": "24b5d5686b085617424c48401690c55fa14f2317466c10721bf5e173ec26e238",
+        "post_fingerprint": "9dbb400d020aba938ff1b4f33139391b3474757954d9fcd59169aa016ff9d9f0",
+        "pre_a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 7,
+          "hard_water": 7,
+          "over_hard": true,
+          "seq_set": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "keys": [
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "1:6",
+            "1:7",
+            "1:8"
+          ],
+          "fingerprint": "68f59de3da4d4759b14fc398f11871dc6bbc4ae4c71abe15d9ba2b152eb385e9",
+          "members": [
+            {
+              "id": 2,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 2,
+              "payload": "温21.2",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 9,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 6,
+              "payload": "未硬1甲-普通入缓旁证串",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            },
+            {
+              "id": 10,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 7,
+              "payload": "堆位填充-A7-行",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            },
+            {
+              "id": 11,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 8,
+              "payload": "硬水甲·HARD-A-0001",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 3,
+          "hard_water": 7,
+          "over_hard": false,
+          "seq_set": [
+            1,
+            2,
+            3
+          ],
+          "keys": [
+            "2:1",
+            "2:2",
+            "2:3"
+          ],
+          "fingerprint": "bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09",
+          "members": [
+            {
+              "id": 6,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 1,
+              "payload": "脊端乙口袋样-01",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:09Z"
+            },
+            {
+              "id": 7,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 2,
+              "payload": "脊端乙口袋样-02",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:09Z"
+            },
+            {
+              "id": 8,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 3,
+              "payload": "脊端乙口袋样-03",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            }
+          ]
+        },
+        "local_elapsed_s": 0.143,
+        "classification": {
+          "evict": true,
+          "reject": false,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "硬水甲乙": {
+        "payload": "硬水甲乙·HARD-A2-0002",
+        "payload_len": 17,
+        "intended": "挤旧",
+        "http_status": 200,
+        "receipt": {
+          "ok": true,
+          "reason": "挤旧腾位：旧行已离缓，新笔已进入在缓",
+          "status": "在缓",
+          "seq": 9,
+          "depth": 10,
+          "pocket_depth": 7,
+          "hard_water": 7,
+          "arm": "evict_old",
+          "policy_mode": "挤旧",
+          "evicted": {
+            "row_id": 2,
+            "device_id": 1,
+            "seq": 2,
+            "payload": "温21.2",
+            "payload_len": 5,
+            "status": "在缓",
+            "at": "2026-12-04T14:49:08Z",
+            "algo": "oldest_fifo_by_id_same_pocket"
+          },
+          "eviction_trace": {
+            "evict_seq": 2,
+            "evict_row_id": 2,
+            "device_id": 1,
+            "new_seq": 9,
+            "depth_before": 7,
+            "depth_after": 7
+          }
+        },
+        "added": [
+          [
+            1,
+            9
+          ]
+        ],
+        "removed": [
+          [
+            1,
+            2
+          ]
+        ],
+        "new_row": {
+          "id": 12,
+          "device_id": 1,
+          "seq": 9,
+          "payload": "硬水甲乙·HARD-A2-0002",
+          "status": "在缓",
+          "at": "2026-12-04T14:49:10Z",
+          "device_name": "脊端甲"
+        },
+        "evict_event_seqs": [
+          2
+        ],
+        "evict_bone_seqs": [
+          2
+        ],
+        "reject_events": [],
+        "evict_events": [
+          {
+            "id": 10,
+            "kind": "挤旧腾位",
+            "detail": "evict_seq=2|evict_row_id=2|dev=1|victim_status=在缓|victim_payload_len=5|new_seq=9|depth_before=7|depth_after=7|hard=7|algo=oldest_fifo_by_id_same_pocket|gate=pocket"
+          }
+        ],
+        "pre_fingerprint": "9dbb400d020aba938ff1b4f33139391b3474757954d9fcd59169aa016ff9d9f0",
+        "post_fingerprint": "c6752856057c1658c7947b9f1ad7eb63ab71dbefb78e40ac25903ca1a4ce70c5",
+        "pre_a_seqs": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 7,
+          "hard_water": 7,
+          "over_hard": true,
+          "seq_set": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "keys": [
+            "1:3",
+            "1:4",
+            "1:5",
+            "1:6",
+            "1:7",
+            "1:8",
+            "1:9"
+          ],
+          "fingerprint": "7a2c858b01a70f8e87b276f89b591a4b081b992a09f37c8cc35fd87fa22866c7",
+          "members": [
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:08Z"
+            },
+            {
+              "id": 9,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 6,
+              "payload": "未硬1甲-普通入缓旁证串",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            },
+            {
+              "id": 10,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 7,
+              "payload": "堆位填充-A7-行",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            },
+            {
+              "id": 11,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 8,
+              "payload": "硬水甲·HARD-A-0001",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            },
+            {
+              "id": 12,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 9,
+              "payload": "硬水甲乙·HARD-A2-0002",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 3,
+          "hard_water": 7,
+          "over_hard": false,
+          "seq_set": [
+            1,
+            2,
+            3
+          ],
+          "keys": [
+            "2:1",
+            "2:2",
+            "2:3"
+          ],
+          "fingerprint": "bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09",
+          "members": [
+            {
+              "id": 6,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 1,
+              "payload": "脊端乙口袋样-01",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:09Z"
+            },
+            {
+              "id": 7,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 2,
+              "payload": "脊端乙口袋样-02",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:09Z"
+            },
+            {
+              "id": 8,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 3,
+              "payload": "脊端乙口袋样-03",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:10Z"
+            }
+          ]
+        },
+        "local_elapsed_s": 0.138,
+        "classification": {
+          "evict": true,
+          "reject": false,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "cold_start": {
+        "a_seqs": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "evict_log_seqs": [
+          1,
+          2
+        ]
+      }
+    },
+    "arm_拒收": {
+      "硬水甲": {
+        "payload": "硬水甲·HARD-A-0001",
+        "payload_len": 15,
+        "intended": "拒收",
+        "http_status": 200,
+        "receipt": {
+          "ok": false,
+          "reason": "硬水位拒收",
+          "status": "拒收",
+          "seq": 8,
+          "depth": 10,
+          "pocket_depth": 7,
+          "hard_water": 7,
+          "arm": "door_reject",
+          "policy_mode": "拒收"
+        },
+        "added": [],
+        "removed": [],
+        "new_row": null,
+        "evict_event_seqs": [],
+        "evict_bone_seqs": [],
+        "reject_events": [
+          {
+            "id": 8,
+            "kind": "背压拒收",
+            "detail": "seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=15"
+          }
+        ],
+        "evict_events": [],
+        "pre_fingerprint": "24b5d5686b085617424c48401690c55fa14f2317466c10721bf5e173ec26e238",
+        "post_fingerprint": "24b5d5686b085617424c48401690c55fa14f2317466c10721bf5e173ec26e238",
+        "pre_a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 7,
+          "hard_water": 7,
+          "over_hard": true,
+          "seq_set": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "keys": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "1:6",
+            "1:7"
+          ],
+          "fingerprint": "e58a9d746d360f67de6739da01164dcc4d73213cd0e3cf484546dbe4377539be",
+          "members": [
+            {
+              "id": 1,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 1,
+              "payload": "温21.0",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 2,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 2,
+              "payload": "温21.2",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 9,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 6,
+              "payload": "未硬1甲-普通入缓旁证串",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:21Z"
+            },
+            {
+              "id": 10,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 7,
+              "payload": "堆位填充-A7-行",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:21Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 3,
+          "hard_water": 7,
+          "over_hard": false,
+          "seq_set": [
+            1,
+            2,
+            3
+          ],
+          "keys": [
+            "2:1",
+            "2:2",
+            "2:3"
+          ],
+          "fingerprint": "bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09",
+          "members": [
+            {
+              "id": 6,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 1,
+              "payload": "脊端乙口袋样-01",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            },
+            {
+              "id": 7,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 2,
+              "payload": "脊端乙口袋样-02",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            },
+            {
+              "id": 8,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 3,
+              "payload": "脊端乙口袋样-03",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            }
+          ]
+        },
+        "local_elapsed_s": 1.771,
+        "classification": {
+          "evict": false,
+          "reject": true,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "硬水甲乙": {
+        "payload": "硬水甲乙·HARD-A2-0002",
+        "payload_len": 17,
+        "intended": "拒收",
+        "http_status": 200,
+        "receipt": {
+          "ok": false,
+          "reason": "硬水位拒收",
+          "status": "拒收",
+          "seq": 8,
+          "depth": 10,
+          "pocket_depth": 7,
+          "hard_water": 7,
+          "arm": "door_reject",
+          "policy_mode": "拒收"
+        },
+        "added": [],
+        "removed": [],
+        "new_row": null,
+        "evict_event_seqs": [],
+        "evict_bone_seqs": [],
+        "reject_events": [
+          {
+            "id": 9,
+            "kind": "背压拒收",
+            "detail": "seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=17"
+          }
+        ],
+        "evict_events": [],
+        "pre_fingerprint": "24b5d5686b085617424c48401690c55fa14f2317466c10721bf5e173ec26e238",
+        "post_fingerprint": "24b5d5686b085617424c48401690c55fa14f2317466c10721bf5e173ec26e238",
+        "pre_a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 7,
+          "hard_water": 7,
+          "over_hard": true,
+          "seq_set": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "keys": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5",
+            "1:6",
+            "1:7"
+          ],
+          "fingerprint": "e58a9d746d360f67de6739da01164dcc4d73213cd0e3cf484546dbe4377539be",
+          "members": [
+            {
+              "id": 1,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 1,
+              "payload": "温21.0",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 2,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 2,
+              "payload": "温21.2",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:19Z"
+            },
+            {
+              "id": 9,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 6,
+              "payload": "未硬1甲-普通入缓旁证串",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:21Z"
+            },
+            {
+              "id": 10,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 7,
+              "payload": "堆位填充-A7-行",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:21Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 3,
+          "hard_water": 7,
+          "over_hard": false,
+          "seq_set": [
+            1,
+            2,
+            3
+          ],
+          "keys": [
+            "2:1",
+            "2:2",
+            "2:3"
+          ],
+          "fingerprint": "bdd0894fe59d182a8ea8bf0ef959abdda83a21ba9c40deb7c78bc9379d946f09",
+          "members": [
+            {
+              "id": 6,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 1,
+              "payload": "脊端乙口袋样-01",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            },
+            {
+              "id": 7,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 2,
+              "payload": "脊端乙口袋样-02",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            },
+            {
+              "id": 8,
+              "device_id": 2,
+              "device_name": "脊端乙",
+              "seq": 3,
+              "payload": "脊端乙口袋样-03",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:20Z"
+            }
+          ]
+        },
+        "local_elapsed_s": 0.14,
+        "classification": {
+          "evict": false,
+          "reject": true,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "cold_start": {
+        "a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reject_event_kinds": [
+          "背压拒收",
+          "背压拒收"
+        ]
+      }
+    },
+    "half_半水1": {
+      "rollback": {
+        "policy_before": {
+          "hard_water": 30,
+          "backpressure": "丢弃",
+          "buffer_cap": 40,
+          "frozen": "否"
+        },
+        "policy_after_bad": {
+          "hard_water": 30,
+          "backpressure": "丢弃",
+          "buffer_cap": 40,
+          "frozen": "否"
+        },
+        "fingerprint_before": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "fingerprint_after_bad": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "bad_attempts": [
+          "硬水位为负:http=400",
+          "缓冲上限为0:http=400",
+          "背压模式乱听:http=400",
+          "冻结取值非法:http=400",
+          "硬水位类型错:http=422"
+        ]
+      }
+    },
+    "guards_干扰": {
+      "守卫丢弃": {
+        "payload": "守卫-丢弃新笔-01",
+        "payload_len": 10,
+        "intended": "拒收",
+        "http_status": 200,
+        "receipt": {
+          "ok": false,
+          "reason": "硬水位丢弃",
+          "status": "丢弃",
+          "seq": 6,
+          "depth": 5,
+          "pocket_depth": 5,
+          "hard_water": 5,
+          "arm": "door_reject",
+          "policy_mode": "丢弃"
+        },
+        "added": [],
+        "removed": [],
+        "new_row": null,
+        "evict_event_seqs": [],
+        "evict_bone_seqs": [],
+        "reject_events": [
+          {
+            "id": 3,
+            "kind": "背压丢弃",
+            "detail": "seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10"
+          }
+        ],
+        "evict_events": [],
+        "pre_fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "post_fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "pre_a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 5,
+          "hard_water": 5,
+          "over_hard": true,
+          "seq_set": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "keys": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5"
+          ],
+          "fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+          "members": [
+            {
+              "id": 1,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 1,
+              "payload": "温21.0",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 2,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 2,
+              "payload": "温21.2",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 0,
+          "hard_water": 5,
+          "over_hard": false,
+          "seq_set": [],
+          "keys": [],
+          "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "members": []
+        },
+        "local_elapsed_s": 0.556,
+        "classification": {
+          "evict": false,
+          "reject": true,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "守卫拒收": {
+        "payload": "守卫-拒收新笔-02",
+        "payload_len": 10,
+        "intended": "拒收",
+        "http_status": 200,
+        "receipt": {
+          "ok": false,
+          "reason": "硬水位拒收",
+          "status": "拒收",
+          "seq": 6,
+          "depth": 5,
+          "pocket_depth": 5,
+          "hard_water": 5,
+          "arm": "door_reject",
+          "policy_mode": "拒收"
+        },
+        "added": [],
+        "removed": [],
+        "new_row": null,
+        "evict_event_seqs": [],
+        "evict_bone_seqs": [],
+        "reject_events": [
+          {
+            "id": 5,
+            "kind": "背压拒收",
+            "detail": "seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10"
+          }
+        ],
+        "evict_events": [],
+        "pre_fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "post_fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+        "pre_a_seqs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "post_a_pocket": {
+          "device_id": 1,
+          "name": "脊端甲",
+          "online": "是",
+          "depth": 5,
+          "hard_water": 5,
+          "over_hard": true,
+          "seq_set": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "keys": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:5"
+          ],
+          "fingerprint": "2d17e5fc8c40f64ba4e6a0375423a2786f7caeaf565e3c940ce2e5aeee63adb5",
+          "members": [
+            {
+              "id": 1,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 1,
+              "payload": "温21.0",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 2,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 2,
+              "payload": "温21.2",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 3,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 3,
+              "payload": "湿44",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 4,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 4,
+              "payload": "温21.4",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            },
+            {
+              "id": 5,
+              "device_id": 1,
+              "device_name": "脊端甲",
+              "seq": 5,
+              "payload": "湿45",
+              "status": "在缓",
+              "at": "2026-12-04T14:49:38Z"
+            }
+          ]
+        },
+        "post_b_pocket": {
+          "device_id": 2,
+          "name": "脊端乙",
+          "online": "是",
+          "depth": 0,
+          "hard_water": 5,
+          "over_hard": false,
+          "seq_set": [],
+          "keys": [],
+          "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "members": []
+        },
+        "local_elapsed_s": 0.213,
+        "classification": {
+          "evict": false,
+          "reject": true,
+          "mixed_red": false
+        },
+        "fingerprint_self_consistent": true,
+        "side_status": {
+          "policy": 200,
+          "bone": 200,
+          "wm": 200,
+          "strip": 200,
+          "events": 200
+        }
+      },
+      "guard_summary": {
+        "force_dropped": 7,
+        "note": "丢弃/拒收=门口臂；降采样=稀样；急抛=整清；断线=待补补传；均与挤旧臂互斥"
+      }
+    }
+  }
+}

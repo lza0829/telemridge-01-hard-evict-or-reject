@@ -1,0 +1,157 @@
+[PASS] arm_挤旧/boot 临时服务启动且 /api/健康 正常 — http://127.0.0.1:43627/api
+[PASS] arm_挤旧/policy-set 策略页写入 hard=7 backpressure=挤旧 — http=200 resp={"buffer_cap": 40, "soft_water": 3, "hard_water": 7, "backpressure": "挤旧", "downsample_n": 3, "replay_window_sec": 120, "frozen": "否", "evictions": [], "backpressure_conclusion": "硬水位=7；
+[PASS] arm_挤旧/sideread-ready 入缓条/水位读/背压骨/事件 四类旁读均可读 — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_挤旧/B-add-1 脊端乙普通入缓 脊端乙口袋样-01 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 1, "depth": 6, "pocket_depth": 1, "hard_water": 7, "arm": "normal", "policy_mode": "挤旧"}
+[PASS] arm_挤旧/B-add-2 脊端乙普通入缓 脊端乙口袋样-02 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 2, "depth": 7, "pocket_depth": 2, "hard_water": 7, "arm": "normal", "policy_mode": "挤旧"}
+[PASS] arm_挤旧/B-add-3 脊端乙普通入缓 脊端乙口袋样-03 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 3, "depth": 8, "pocket_depth": 3, "hard_water": 7, "arm": "normal", "policy_mode": "挤旧"}
+[PASS] arm_挤旧/B-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=f796138683c71574 server=f796138683c71574 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_挤旧/B-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[1, 2, 3]
+[PASS] arm_挤旧/B-baseline 脊端乙基线成员=[1,2,3]、深度=3 — pocket={"device_id": 2, "name": "脊端乙", "online": "是", "depth": 3, "hard_water": 7, "over_hard": false, "seq_set": [1, 2, 3], "keys": ["2:1", "2:2", "2:3"], "fingerprint": "bdd0894fe59d182a8ea8bf0ef959
+[PASS] arm_挤旧/payload-len-diff 硬水甲载荷长度 与 未硬1甲旁证串长度不同 — len(硬水甲)=15; len(未硬1甲)=12
+[PASS] arm_挤旧/below-ok 未硬1甲在深度低于硬水位时普通入缓成功 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 6, "depth": 9, "pocket_depth": 6, "hard_water": 7, "arm": "normal", "policy_mode": "挤旧"}
+[PASS] arm_挤旧/below-no-evict 未硬1甲不触发挤旧、无挤痕 — [["入缓", "seq=6|在缓"]]
+[PASS] arm_挤旧/below-delta 未硬1甲成员增量恰为 (甲,6)，无旧行消失 — added=[(1, 6)] removed=[]
+[PASS] arm_挤旧/filler-ok 堆位填充笔普通入缓（深度6→7） — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 7, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "normal", "policy_mode": "挤旧"}
+[PASS] arm_挤旧/at-hard 先堆到硬水位：脊端甲口袋深度=7 且 over_hard — A pocket={"device_id": 1, "name": "脊端甲", "online": "是", "depth": 7, "hard_water": 7, "over_hard": true, "seq_set": [1, 2, 3, 4, 5, 6, 7], "keys": ["1:1", "1:2", "1:3", "1:4", "1:5", "1:6", "1:7"], "fi
+[PASS] arm_挤旧/pre-hard-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_挤旧/pre-hard-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]
+[PASS] arm_挤旧/beat-硬水甲-sideread 硬水甲 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_挤旧/beat-硬水甲-http 硬水甲 入缓条 HTTP 可达 — http=200 elapsed=0.16s
+[PASS] arm_挤旧/beat-硬水甲-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=9dbb400d020aba93 server=9dbb400d020aba93 keys=[(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_挤旧/beat-硬水甲-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[2, 3, 4, 5, 6, 7, 8]; 脊端乙:[1, 2, 3]
+[PASS] arm_挤旧/beat-硬水甲-window-mode 硬水甲 刷新窗内策略页=背压骨=挤旧 — 策略页=挤旧 背压骨=挤旧 期望=挤旧
+[PASS] arm_挤旧/beat-硬水甲-no-mix 硬水甲 不得既拒收又挤旧（混用即红） — evict=True reject=False mixed=False added=[(1, 8)] removed=[(1, 1)] ev_seqs=[1] rej_ev=0
+[PASS] arm_挤旧/beat-硬水甲-B-isolation 硬水甲 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]
+[PASS] arm_挤旧/beat-硬水甲-receipt 硬水甲 挤旧臂回执必须成功且带被挤行 — {"ok": true, "reason": "挤旧腾位：旧行已离缓，新笔已进入在缓", "status": "在缓", "seq": 8, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "evict_old", "policy_mode": "挤旧", "evicted": {"row_id": 1, "device_id": 1
+[PASS] arm_挤旧/beat-硬水甲-swap 硬水甲 成员集合必须变：旧行1消失、新行在 — removed=[(1, 1)] added=[(1, 8)] new_row_seq=8 receipt_seq=8
+[PASS] arm_挤旧/beat-硬水甲-trace 硬水甲 挤痕可核：事件与背压骨旁读均点名被挤序 1 — event_ev_seqs=[1] bone_ev_seqs=[1] receipt_evict=1
+[PASS] arm_挤旧/beat-硬水甲-depth-pinned 硬水甲 甲深度可仍贴硬水位(=7)但成员指纹必须变 — A depth=7 fp_changed=True
+[PASS] arm_挤旧/beat-硬水甲-no-reject 硬水甲 挤旧拍不得出现拒收/丢弃事件 — reject_events=[]
+[PASS] arm_挤旧/beat-硬水甲乙-sideread 硬水甲乙 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_挤旧/beat-硬水甲乙-http 硬水甲乙 入缓条 HTTP 可达 — http=200 elapsed=0.17s
+[PASS] arm_挤旧/beat-硬水甲乙-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=c6752856057c1658 server=c6752856057c1658 keys=[(1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_挤旧/beat-硬水甲乙-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[3, 4, 5, 6, 7, 8, 9]; 脊端乙:[1, 2, 3]
+[PASS] arm_挤旧/beat-硬水甲乙-window-mode 硬水甲乙 刷新窗内策略页=背压骨=挤旧 — 策略页=挤旧 背压骨=挤旧 期望=挤旧
+[PASS] arm_挤旧/beat-硬水甲乙-no-mix 硬水甲乙 不得既拒收又挤旧（混用即红） — evict=True reject=False mixed=False added=[(1, 9)] removed=[(1, 2)] ev_seqs=[2] rej_ev=0
+[PASS] arm_挤旧/beat-硬水甲乙-B-isolation 硬水甲乙 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]
+[PASS] arm_挤旧/beat-硬水甲乙-receipt 硬水甲乙 挤旧臂回执必须成功且带被挤行 — {"ok": true, "reason": "挤旧腾位：旧行已离缓，新笔已进入在缓", "status": "在缓", "seq": 9, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "evict_old", "policy_mode": "挤旧", "evicted": {"row_id": 2, "device_id": 1
+[PASS] arm_挤旧/beat-硬水甲乙-swap 硬水甲乙 成员集合必须变：旧行2消失、新行在 — removed=[(1, 2)] added=[(1, 9)] new_row_seq=9 receipt_seq=9
+[PASS] arm_挤旧/beat-硬水甲乙-trace 硬水甲乙 挤痕可核：事件与背压骨旁读均点名被挤序 2 — event_ev_seqs=[2] bone_ev_seqs=[2] receipt_evict=2
+[PASS] arm_挤旧/beat-硬水甲乙-depth-pinned 硬水甲乙 甲深度可仍贴硬水位(=7)但成员指纹必须变 — A depth=7 fp_changed=True
+[PASS] arm_挤旧/beat-硬水甲乙-no-reject 硬水甲乙 挤旧拍不得出现拒收/丢弃事件 — reject_events=[]
+[PASS] arm_挤旧/B-whole-run 整段剧本后脊端乙口袋=[1,2,3]且指纹与基线一致 — B_final=[1, 2, 3] fp_same=True
+[PASS] arm_挤旧/cold-health 冷启动后服务健康 — 
+[PASS] arm_挤旧/cold-policy 冷启动后硬水位=7、听法不变 — hard=7 mode=挤旧
+[PASS] arm_挤旧/cold-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=c6752856057c1658 server=c6752856057c1658 keys=[(1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_挤旧/cold-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[3, 4, 5, 6, 7, 8, 9]; 脊端乙:[1, 2, 3]
+[PASS] arm_挤旧/cold-B 冷启动后脊端乙口袋仍=[1,2,3]、指纹不变 — B=[1, 2, 3]
+[PASS] arm_挤旧/cold-members-evict 冷启动后甲成员=[3..9]，硬水甲/甲乙在、被挤序1/2不在 — A seqs=[3, 4, 5, 6, 7, 8, 9]
+[PASS] arm_挤旧/cold-traces-evict 冷启动后挤痕仍可核：被挤序集合={1,2} — log=[1, 2] events=[1, 2]
+[PASS] arm_拒收/boot 临时服务启动且 /api/健康 正常 — http://127.0.0.1:34483/api
+[PASS] arm_拒收/policy-set 策略页写入 hard=7 backpressure=拒收 — http=200 resp={"buffer_cap": 40, "soft_water": 3, "hard_water": 7, "backpressure": "拒收", "downsample_n": 3, "replay_window_sec": 120, "frozen": "否", "evictions": [], "backpressure_conclusion": "硬水位=7；
+[PASS] arm_拒收/sideread-ready 入缓条/水位读/背压骨/事件 四类旁读均可读 — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_拒收/B-add-1 脊端乙普通入缓 脊端乙口袋样-01 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 1, "depth": 6, "pocket_depth": 1, "hard_water": 7, "arm": "normal", "policy_mode": "拒收"}
+[PASS] arm_拒收/B-add-2 脊端乙普通入缓 脊端乙口袋样-02 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 2, "depth": 7, "pocket_depth": 2, "hard_water": 7, "arm": "normal", "policy_mode": "拒收"}
+[PASS] arm_拒收/B-add-3 脊端乙普通入缓 脊端乙口袋样-03 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 3, "depth": 8, "pocket_depth": 3, "hard_water": 7, "arm": "normal", "policy_mode": "拒收"}
+[PASS] arm_拒收/B-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=f796138683c71574 server=f796138683c71574 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_拒收/B-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[1, 2, 3]
+[PASS] arm_拒收/B-baseline 脊端乙基线成员=[1,2,3]、深度=3 — pocket={"device_id": 2, "name": "脊端乙", "online": "是", "depth": 3, "hard_water": 7, "over_hard": false, "seq_set": [1, 2, 3], "keys": ["2:1", "2:2", "2:3"], "fingerprint": "bdd0894fe59d182a8ea8bf0ef959
+[PASS] arm_拒收/payload-len-diff 硬水甲载荷长度 与 未硬1甲旁证串长度不同 — len(硬水甲)=15; len(未硬1甲)=12
+[PASS] arm_拒收/below-ok 未硬1甲在深度低于硬水位时普通入缓成功 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 6, "depth": 9, "pocket_depth": 6, "hard_water": 7, "arm": "normal", "policy_mode": "拒收"}
+[PASS] arm_拒收/below-no-evict 未硬1甲不触发挤旧、无挤痕 — [["入缓", "seq=6|在缓"]]
+[PASS] arm_拒收/below-delta 未硬1甲成员增量恰为 (甲,6)，无旧行消失 — added=[(1, 6)] removed=[]
+[PASS] arm_拒收/filler-ok 堆位填充笔普通入缓（深度6→7） — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 7, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "normal", "policy_mode": "拒收"}
+[PASS] arm_拒收/at-hard 先堆到硬水位：脊端甲口袋深度=7 且 over_hard — A pocket={"device_id": 1, "name": "脊端甲", "online": "是", "depth": 7, "hard_water": 7, "over_hard": true, "seq_set": [1, 2, 3, 4, 5, 6, 7], "keys": ["1:1", "1:2", "1:3", "1:4", "1:5", "1:6", "1:7"], "fi
+[PASS] arm_拒收/pre-hard-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_拒收/pre-hard-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]
+[PASS] arm_拒收/beat-硬水甲-sideread 硬水甲 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_拒收/beat-硬水甲-http 硬水甲 入缓条 HTTP 可达 — http=200 elapsed=0.34s
+[PASS] arm_拒收/beat-硬水甲-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_拒收/beat-硬水甲-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]
+[PASS] arm_拒收/beat-硬水甲-window-mode 硬水甲 刷新窗内策略页=背压骨=拒收 — 策略页=拒收 背压骨=拒收 期望=拒收
+[PASS] arm_拒收/beat-硬水甲-no-mix 硬水甲 不得既拒收又挤旧（混用即红） — evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1
+[PASS] arm_拒收/beat-硬水甲-B-isolation 硬水甲 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]
+[PASS] arm_拒收/beat-硬水甲-receipt 硬水甲 拒收臂回执必须失败且为 door_reject — {"ok": false, "reason": "硬水位拒收", "status": "拒收", "seq": 8, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "door_reject", "policy_mode": "拒收"}
+[PASS] arm_拒收/beat-硬水甲-unchanged 硬水甲 缓冲成员集合/指纹/深度必须原封不动 — pre_fp=24b5d5686b08 post_fp=24b5d5686b08 pre_depth=10 post_depth=10
+[PASS] arm_拒收/beat-硬水甲-no-evict 硬水甲 拒收臂不得出现任何挤旧痕/被挤行 — evict_events=0 evict_rows=0
+[PASS] arm_拒收/beat-硬水甲-reject-trace 硬水甲 必须有门口拒收旁读事件 — [["背压拒收", "seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=15"]]
+[PASS] arm_拒收/beat-硬水甲乙-sideread 硬水甲乙 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] arm_拒收/beat-硬水甲乙-http 硬水甲乙 入缓条 HTTP 可达 — http=200 elapsed=0.86s
+[PASS] arm_拒收/beat-硬水甲乙-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_拒收/beat-硬水甲乙-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]
+[PASS] arm_拒收/beat-硬水甲乙-window-mode 硬水甲乙 刷新窗内策略页=背压骨=拒收 — 策略页=拒收 背压骨=拒收 期望=拒收
+[PASS] arm_拒收/beat-硬水甲乙-no-mix 硬水甲乙 不得既拒收又挤旧（混用即红） — evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1
+[PASS] arm_拒收/beat-硬水甲乙-B-isolation 硬水甲乙 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[1, 2, 3] post_seqs=[1, 2, 3]
+[PASS] arm_拒收/beat-硬水甲乙-receipt 硬水甲乙 拒收臂回执必须失败且为 door_reject — {"ok": false, "reason": "硬水位拒收", "status": "拒收", "seq": 8, "depth": 10, "pocket_depth": 7, "hard_water": 7, "arm": "door_reject", "policy_mode": "拒收"}
+[PASS] arm_拒收/beat-硬水甲乙-unchanged 硬水甲乙 缓冲成员集合/指纹/深度必须原封不动 — pre_fp=24b5d5686b08 post_fp=24b5d5686b08 pre_depth=10 post_depth=10
+[PASS] arm_拒收/beat-硬水甲乙-no-evict 硬水甲乙 拒收臂不得出现任何挤旧痕/被挤行 — evict_events=0 evict_rows=0
+[PASS] arm_拒收/beat-硬水甲乙-reject-trace 硬水甲乙 必须有门口拒收旁读事件 — [["背压拒收", "seq=8|pocket_depth=7|hard=7|gate=pocket|new_payload_len=17"]]
+[PASS] arm_拒收/B-whole-run 整段剧本后脊端乙口袋=[1,2,3]且指纹与基线一致 — B_final=[1, 2, 3] fp_same=True
+[PASS] arm_拒收/cold-health 冷启动后服务健康 — 
+[PASS] arm_拒收/cold-policy 冷启动后硬水位=7、听法不变 — hard=7 mode=拒收
+[PASS] arm_拒收/cold-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=24b5d5686b085617 server=24b5d5686b085617 keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3)]
+[PASS] arm_拒收/cold-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5, 6, 7]; 脊端乙:[1, 2, 3]
+[PASS] arm_拒收/cold-B 冷启动后脊端乙口袋仍=[1,2,3]、指纹不变 — B=[1, 2, 3]
+[PASS] arm_拒收/cold-members-reject 冷启动后甲成员仍=[1..7]，两笔硬水载荷均从未入缓 — A seqs=[1, 2, 3, 4, 5, 6, 7] fp_same=True
+[PASS] arm_拒收/cold-traces-reject 冷启动后两笔拒收旁读事件仍在、且无任何挤痕 — reject_kinds=['背压拒收', '背压拒收'] evictions=0
+[PASS] half_半水1/boot 半水1场景服务启动 — 
+[PASS] half_半水1/half-start 半水1 半缓在途记录已开（未确认收口） — resp={"ok": true, "half_id": 1}
+[PASS] half_半水1/half-not-buffer 半缓在途行不进 buffer 成员/深度 — half_status=进行中 depth=5
+[PASS] half_半水1/bad-policy-硬水位为负 非法改策略被挡：硬水位为负 — http=400 resp={"detail": "硬水位必须是≥1的整数"}
+[PASS] half_半水1/bad-policy-缓冲上限为0 非法改策略被挡：缓冲上限为0 — http=400 resp={"detail": "缓冲上限必须是≥1的整数"}
+[PASS] half_半水1/bad-policy-背压模式乱听 非法改策略被挡：背压模式乱听 — http=400 resp={"detail": "背压模式无效（可选：挤旧/拒收/丢弃/降采样）"}
+[PASS] half_半水1/bad-policy-冻结取值非法 非法改策略被挡：冻结取值非法 — http=400 resp={"detail": "冻结取值只能是 是/否"}
+[PASS] half_半水1/bad-policy-硬水位类型错 非法改策略被挡：硬水位类型错 — http=422 resp={"detail": [{"type": "int_parsing", "loc": ["body", "hard_water"], "msg": "Input should be a valid integer, unable to parse string as an integer", "input": "不是数
+[PASS] half_半水1/bad-all-rejected 五笔非法策略更新全部未被接受 — 硬水位为负:http=400; 缓冲上限为0:http=400; 背压模式乱听:http=400; 冻结取值非法:http=400; 硬水位类型错:http=422
+[PASS] half_半水1/rollback-policy 半截失败后策略与改前完全同回（hard=30/mode=丢弃） — before={"hard_water": 30, "backpressure": "丢弃"} after={"hard_water": 30, "backpressure": "丢弃"}
+[PASS] half_半水1/rollback-depth-fp 半截失败后深度与成员指纹同回 — depth 5->5 fp_same=True
+[PASS] half_半水1/half-still-pending 半水1 停在改硬水位未确认：半缓记录仍为进行中 — status=进行中
+[PASS] half_半水1/switch-reject 半缓场景切到拒收臂 hard=5 — 
+[PASS] half_半水1/half-commit-fork 半缓收口撞硬水同样听拒收：admit.ok=false — {"ok": true, "admit": {"ok": false, "reason": "硬水位拒收", "status": "拒收", "seq": 6, "depth": 5, "pocket_depth": 5, "hard_water": 5, "arm": "door_reject", "policy_mode": "拒收"}}
+[PASS] half_半水1/half-commit-no-mutation 半缓收口失败不改缓冲成员/指纹 — fp_same=True
+[PASS] half_半水1/half-status-fail 收口的半缓行标记为收口失败 — status=收口失败
+[PASS] half_半水1/half-rollback 半水1 回退成功、状态=已回退 — http=200 status=已回退
+[PASS] guards_干扰/boot 守卫场景服务启动 — 
+[PASS] guards_干扰/beat-守卫丢弃-sideread 守卫丢弃 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] guards_干扰/beat-守卫丢弃-http 守卫丢弃 入缓条 HTTP 可达 — http=200 elapsed=0.16s
+[PASS] guards_干扰/beat-守卫丢弃-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=2d17e5fc8c40f64b server=2d17e5fc8c40f64b keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5)]
+[PASS] guards_干扰/beat-守卫丢弃-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[]
+[PASS] guards_干扰/beat-守卫丢弃-window-mode 守卫丢弃 刷新窗内策略页=背压骨=丢弃 — 策略页=丢弃 背压骨=丢弃 期望=丢弃
+[PASS] guards_干扰/beat-守卫丢弃-no-mix 守卫丢弃 不得既拒收又挤旧（混用即红） — evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1
+[PASS] guards_干扰/beat-守卫丢弃-B-isolation 守卫丢弃 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[] post_seqs=[]
+[PASS] guards_干扰/beat-守卫丢弃-receipt 守卫丢弃 拒收臂回执必须失败且为 door_reject — {"ok": false, "reason": "硬水位丢弃", "status": "丢弃", "seq": 6, "depth": 5, "pocket_depth": 5, "hard_water": 5, "arm": "door_reject", "policy_mode": "丢弃"}
+[PASS] guards_干扰/beat-守卫丢弃-unchanged 守卫丢弃 缓冲成员集合/指纹/深度必须原封不动 — pre_fp=2d17e5fc8c40 post_fp=2d17e5fc8c40 pre_depth=5 post_depth=5
+[PASS] guards_干扰/beat-守卫丢弃-no-evict 守卫丢弃 拒收臂不得出现任何挤旧痕/被挤行 — evict_events=0 evict_rows=0
+[PASS] guards_干扰/beat-守卫丢弃-reject-trace 守卫丢弃 必须有门口拒收旁读事件 — [["背压丢弃", "seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10"]]
+[PASS] guards_干扰/guard-drop-no-evict 丢弃模式不产生挤旧痕 — evictions=0
+[PASS] guards_干扰/guard-switch-reject 守卫场景切到拒收模式 — http=200
+[PASS] guards_干扰/beat-守卫拒收-sideread 守卫拒收 同窗旁读齐全（策略页/背压骨/水位读/入缓条/事件） — {"policy": 200, "bone": 200, "wm": 200, "strip": 200, "events": 200}
+[PASS] guards_干扰/beat-守卫拒收-http 守卫拒收 入缓条 HTTP 可达 — http=200 elapsed=0.14s
+[PASS] guards_干扰/beat-守卫拒收-fp 成员指纹=序集合摘要（入缓条独立重算一致） — local=2d17e5fc8c40f64b server=2d17e5fc8c40f64b keys=[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5)]
+[PASS] guards_干扰/beat-守卫拒收-fp-pocket 各脊端口袋指纹与序集合一致 — 脊端甲:[1, 2, 3, 4, 5]; 脊端乙:[]
+[PASS] guards_干扰/beat-守卫拒收-window-mode 守卫拒收 刷新窗内策略页=背压骨=拒收 — 策略页=拒收 背压骨=拒收 期望=拒收
+[PASS] guards_干扰/beat-守卫拒收-no-mix 守卫拒收 不得既拒收又挤旧（混用即红） — evict=False reject=True mixed=False added=[] removed=[] ev_seqs=[] rej_ev=1
+[PASS] guards_干扰/beat-守卫拒收-B-isolation 守卫拒收 脊端乙口袋深度/成员/指纹不被甲拖改 — B pre_seqs=[] post_seqs=[]
+[PASS] guards_干扰/beat-守卫拒收-receipt 守卫拒收 拒收臂回执必须失败且为 door_reject — {"ok": false, "reason": "硬水位拒收", "status": "拒收", "seq": 6, "depth": 5, "pocket_depth": 5, "hard_water": 5, "arm": "door_reject", "policy_mode": "拒收"}
+[PASS] guards_干扰/beat-守卫拒收-unchanged 守卫拒收 缓冲成员集合/指纹/深度必须原封不动 — pre_fp=2d17e5fc8c40 post_fp=2d17e5fc8c40 pre_depth=5 post_depth=5
+[PASS] guards_干扰/beat-守卫拒收-no-evict 守卫拒收 拒收臂不得出现任何挤旧痕/被挤行 — evict_events=0 evict_rows=0
+[PASS] guards_干扰/beat-守卫拒收-reject-trace 守卫拒收 必须有门口拒收旁读事件 — [["背压拒收", "seq=6|pocket_depth=5|hard=5|gate=pocket|new_payload_len=10"]]
+[PASS] guards_干扰/ds-skip 降采样稀样跳过：失败、状态稀样、有稀样跳过事件、缓冲不动 — {"ok": false, "reason": "稀样跳过", "status": "稀样", "seq": 6, "pocket_depth": 5, "arm": "downsample_skip", "policy_mode": "降采样"}
+[PASS] guards_干扰/ds-skip-2 第二笔稀样同样跳过且无挤痕 — {"ok": false, "reason": "稀样跳过", "status": "稀样", "seq": 6, "pocket_depth": 5, "arm": "downsample_skip", "policy_mode": "降采样"}
+[PASS] guards_干扰/ds-铺垫 低水位铺垫行普通入缓 seq=6 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 6, "depth": 6, "pocket_depth": 6, "hard_water": 8, "arm": "normal", "policy_mode": "降采样"}
+[PASS] guards_干扰/ds-keep 降采样保留样(seq%N==1)落到普通入缓，非挤旧 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 7, "depth": 7, "pocket_depth": 7, "hard_water": 6, "arm": "normal", "policy_mode": "降采样"}
+[PASS] guards_干扰/ds-skip-3 其后 seq=8 仍按稀样跳过 — {"ok": false, "reason": "稀样跳过", "status": "稀样", "seq": 8, "pocket_depth": 7, "arm": "downsample_skip", "policy_mode": "降采样"}
+[PASS] guards_干扰/ds-no-evict-ever 整个降采样支线零挤旧记录 — evictions=0
+[PASS] guards_干扰/force-drop 急抛整清：返回 dropped=活跃深度、活跃成员清空、留急抛事件 — active_before=7 resp={"ok": true, "dropped": 7} event=n=7
+[PASS] guards_干扰/force-not-fork 急抛整清不产生挤旧腾位记录（不得冒充分叉） — eviction_log 为空且无挤旧事件
+[PASS] guards_干扰/after-force-normal 急抛后深度归零，新笔普通入缓恢复 — {"ok": true, "reason": "已入缓", "status": "在缓", "seq": 8, "depth": 1, "pocket_depth": 1, "hard_water": 6, "arm": "normal", "policy_mode": "降采样"}
+[PASS] guards_干扰/B-offline 脊端乙标记离线 — 
+[PASS] guards_干扰/B-pending 乙离线入缓进待补（不计入在缓但属活跃成员） — {"ok": true, "reason": "已入缓", "status": "待补", "seq": 1, "depth": 2, "pocket_depth": 1, "hard_water": 6, "arm": "normal", "policy_mode": "降采样"}
+[PASS] guards_干扰/disconnect-record 断线签记录乙 since 与 pending=1 — {"device_id": 2, "since": "2026-12-04T14:41:59Z", "pending": 1, "device_name": "脊端乙", "online": "否"}
+[PASS] guards_干扰/replay-window 补传窗能读到乙的待补行 — 
+[PASS] guards_干扰/replay-push 补传推送 sent=1 并落回执 — {"ok": true, "sent": 1}
+[PASS] guards_干扰/ack-landed 回执核出现乙补传回执 — 
+[PASS] guards_干扰/guards-no-evict 全部干扰支线后挤旧记录仍为零（本题分叉未被冒充） — evictions=0
+
+==== 对拍完成：154/154 通过，判定 PASS ====
+证据：/workspace/verification/artifacts/crosscheck_results.json

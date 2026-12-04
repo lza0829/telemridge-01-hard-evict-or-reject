@@ -120,7 +120,32 @@ def ingest(body: IngestIn):
 @router.get("/策略页")
 def get_policy():
     with db() as conn:
-        return row_dict(telem.get_policy(conn))
+        pol = row_dict(telem.get_policy(conn))
+        # 背压骨旁读：同屏给出背压结论与最近挤旧痕（被挤行的序可在此核到）。
+        pol["evictions"] = telem.recent_evictions(conn, limit=20)
+        pol["backpressure_conclusion"] = telem.policy_conclusion(pol)
+        return pol
+
+
+def _validate_policy_fields(fields: dict) -> None:
+    # 只拦真正非法的取值（类型/下界/枚举/模式），不做跨字段联动强校验，
+    # 以兼容只提交部分字段的策略更新；所有校验都在 UPDATE 之前，失败即整体不落地。
+    if not isinstance(fields["buffer_cap"], int) or isinstance(fields["buffer_cap"], bool) or fields["buffer_cap"] < 1:
+        raise HTTPException(400, "缓冲上限必须是≥1的整数")
+    if not isinstance(fields["soft_water"], int) or isinstance(fields["soft_water"], bool) or fields["soft_water"] < 0:
+        raise HTTPException(400, "软水位必须是≥0的整数")
+    if not isinstance(fields["hard_water"], int) or isinstance(fields["hard_water"], bool) or fields["hard_water"] < 1:
+        raise HTTPException(400, "硬水位必须是≥1的整数")
+    if not isinstance(fields["downsample_n"], int) or isinstance(fields["downsample_n"], bool) or fields["downsample_n"] < 1:
+        raise HTTPException(400, "稀样间隔 N 必须是≥1的整数")
+    if not isinstance(fields["replay_window_sec"], int) or isinstance(fields["replay_window_sec"], bool) or fields["replay_window_sec"] < 0:
+        raise HTTPException(400, "补传窗秒必须是≥0的整数")
+    if fields["frozen"] not in ("是", "否"):
+        raise HTTPException(400, "冻结取值只能是 是/否")
+    mode = telem.normalize_backpressure(fields["backpressure"])
+    if mode not in telem.CANONICAL_MODES:
+        raise HTTPException(400, "背压模式无效（可选：挤旧/拒收/丢弃/降采样）")
+    fields["backpressure"] = mode
 
 
 @router.post("/策略页")
@@ -138,8 +163,9 @@ def set_policy(body: PolicyIn):
             else pol["replay_window_sec"],
             "frozen": body.frozen or pol["frozen"],
         }
-        if fields["backpressure"] not in ("丢弃", "拒收", "降采样"):
-            raise HTTPException(400, "背压模式无效")
+        # 先校验、后落库：任何半截/非法改硬水位都在写之前被挡下，
+        # 策略行、深度、成员指纹保持同回（本请求事务整体回滚）。
+        _validate_policy_fields(fields)
         conn.execute(
             """
             UPDATE policy SET buffer_cap=?, soft_water=?, hard_water=?, backpressure=?,
@@ -157,22 +183,15 @@ def set_policy(body: PolicyIn):
         )
         telem.add_event(conn, None, "改策略", str(fields))
         telem.refresh_verify(conn)
+        fields["evictions"] = telem.recent_evictions(conn, limit=20)
+        fields["backpressure_conclusion"] = telem.policy_conclusion(fields)
         return fields
 
 
 @router.get("/水位读")
 def watermark():
     with db() as conn:
-        pol = telem.get_policy(conn)
-        depth = telem.active_depth(conn)
-        return {
-            "depth": depth,
-            "buffer_cap": pol["buffer_cap"],
-            "soft_water": pol["soft_water"],
-            "hard_water": pol["hard_water"],
-            "over_soft": depth >= int(pol["soft_water"]),
-            "over_hard": depth >= int(pol["hard_water"]),
-        }
+        return telem.watermark_view(conn)
 
 
 @router.get("/断线签")
@@ -331,10 +350,7 @@ def verify():
         row = conn.execute(
             "SELECT * FROM verify_proj ORDER BY id DESC LIMIT 1"
         ).fetchone()
-        water = {
-            "depth": telem.active_depth(conn),
-            **row_dict(telem.get_policy(conn)),
-        }
+        water = telem.watermark_view(conn)
         return {"projection": row_dict(row), "watermark": water}
 
 

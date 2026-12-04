@@ -17,6 +17,12 @@
         }}
         · 硬={{ data.watermark.hard_water }} · 背压={{ data.watermark.backpressure }}
       </p>
+      <p class="mono" v-if="data.watermark.fingerprint" style="word-break: break-all">
+        成员指纹={{ data.watermark.fingerprint }}
+      </p>
+      <p class="mono" v-if="data.watermark.pockets">
+        口袋：{{ data.watermark.pockets.map((p) => `${p.name}[${p.seq_set.join("-") || "空"}]`).join(" ｜ ") }}
+      </p>
     </div>
   </div>
 </template>

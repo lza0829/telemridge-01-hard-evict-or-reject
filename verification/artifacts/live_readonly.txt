@@ -1,0 +1,8 @@
+健康: {'ok': True, 'product': '遥测脊'}
+策略页: {'buffer_cap': 40, 'soft_water': 20, 'hard_water': 30, 'backpressure': '丢弃', 'frozen': '否'} | evictions: [] | conclusion: 硬水位=30；背压结论=丢弃｜硬水位丢新笔：新笔门口丢弃，缓冲成员集合不变、不挤旧（拒收臂）
+背压骨同读: 30 丢弃 evictions: 0
+水位读: depth= 5 hard= 30 fp= 2d17e5fc8c40f64ba4e6a037 seq_set= ['1:1', '1:2', '1:3', '1:4', '1:5']
+口袋: [('脊端甲', 5, [1, 2, 3, 4, 5], '2d17e5fc8c40'), ('脊端乙', 0, [], 'e3b0c44298fc')]
+对读脊 projection: 深度=5/40;软=20;硬=30;背压=丢弃;稀样每3条;在线端=2;断线积压=0;回执数=0;成员指纹=2d17e5fc8c40f64b;口袋[脊端甲=5,脊端乙=0]
+对读脊 watermark 携带指纹: True pockets: 2
+事件首条: 种子 初始在缓5条

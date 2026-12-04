@@ -1,0 +1,16 @@
+== set hard_water=5, backpressure=丢弃 (shipped default mode) ==
+(200, {'buffer_cap': 40, 'soft_water': 20, 'hard_water': 5, 'backpressure': '丢弃', 'downsample_n': 3, 'replay_window_sec': 120, 'frozen': '否'})
+watermark pre: {'depth': 5, 'buffer_cap': 40, 'soft_water': 20, 'hard_water': 5, 'over_soft': False, 'over_hard': True}
+strip members (id desc, first 12): [(1, 5, '湿45', '在缓'), (1, 4, '温21.4', '在缓'), (1, 3, '湿44', '在缓'), (1, 2, '温21.2', '在缓'), (1, 1, '温21.0', '在缓')]
+== write 硬水甲 at hard (payload len deliberately) ==
+payload len: 15
+ingest status 200 resp: {"ok": false, "reason": "硬水位丢弃", "status": "丢弃", "seq": 6}
+watermark post: {'depth': 5, 'buffer_cap': 40, 'soft_water': 20, 'hard_water': 5, 'over_soft': False, 'over_hard': True}
+member set changed?: False
+new payload present in strip?: False
+recent events: [(3, '背压丢弃', 'seq=6|depth=5'), (2, '改策略', "{'buffer_cap': 40, 'soft_water': 20, 'hard_water': 5, 'backpressure': '丢弃', 'downsample_n': 3, 'replay_window_sec': 120, 'frozen': '否'}"), (1, '种子', '初始在缓5条')]
+== now try mode 拒收 ==
+(200, {'buffer_cap': 40, 'soft_water': 20, 'hard_water': 5, 'backpressure': '拒收', 'downsample_n': 3, 'replay_window_sec': 120, 'frozen': '否'})
+ingest status 200 resp: {"ok": false, "reason": "硬水位拒收", "status": "拒收", "seq": 6}
+== does mode 挤旧 exist? ==
+set 挤旧 -> 400 {'detail': '背压模式无效'}

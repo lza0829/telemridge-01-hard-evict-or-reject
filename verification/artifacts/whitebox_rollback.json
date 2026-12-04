@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step": "inject-mid-failure",
+      "raised": "模拟改硬水位半截失败"
+    }
+  ],
+  "rollback": {
+    "before": {
+      "hard_water": 30,
+      "backpressure": "丢弃"
+    },
+    "after": {
+      "hard_water": 30,
+      "backpressure": "丢弃"
+    },
+    "ghost_events": 0,
+    "events_before": 1,
+    "events_after": 1,
+    "ok": true
+  },
+  "validation": {
+    "hard_negative": {
+      "blocked": true,
+      "status": 400,
+      "detail": "硬水位必须是≥1的整数"
+    },
+    "cap_zero": {
+      "blocked": true,
+      "status": 400,
+      "detail": "缓冲上限必须是≥1的整数"
+    },
+    "bad_mode": {
+      "blocked": true,
+      "status": 400,
+      "detail": "背压模式无效（可选：挤旧/拒收/丢弃/降采样）"
+    },
+    "bad_frozen": {
+      "blocked": true,
+      "status": 400,
+      "detail": "冻结取值只能是 是/否"
+    },
+    "n_float": {
+      "blocked": true,
+      "status": 400,
+      "detail": "稀样间隔 N 必须是≥1的整数"
+    },
+    "alias_normalize": {
+      "canonical": "挤旧",
+      "ok": true
+    }
+  },
+  "verdict": "PASS"
+}

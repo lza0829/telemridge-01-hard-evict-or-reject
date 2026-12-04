@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 data/*.db
 .venv/
+
+# verification runtime (test DBs/logs)
+verification/runtime/

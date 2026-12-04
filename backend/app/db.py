@@ -84,5 +84,18 @@ def init_schema(conn: sqlite3.Connection) -> None:
           projection TEXT NOT NULL,
           at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS eviction_log(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          device_id INTEGER NOT NULL,
+          evict_row_id INTEGER NOT NULL,
+          evict_seq INTEGER NOT NULL,
+          payload TEXT NOT NULL,
+          payload_len INTEGER NOT NULL,
+          new_seq INTEGER NOT NULL,
+          depth_before INTEGER NOT NULL,
+          depth_after INTEGER NOT NULL,
+          algo TEXT NOT NULL,
+          at TEXT NOT NULL
+        );
         """
     )
